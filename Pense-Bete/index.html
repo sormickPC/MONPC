@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<!-- Pense-Bête autonome : s'ouvre sans le bureau virtuel, avec son propre mot de passe ou passkey. CSP stricte : scripts du site uniquement, pas de script inline. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14233b">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pense-Bête">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pense-Bête</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css?v=20261206l">
+<link rel="stylesheet" href="../memo.css?v=20261206l">
+</head>
+<body>
+<main id="pbroot"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Pense-Bête a besoin de JavaScript.</noscript>
+<script src="../responsive.js?v=20261206l"></script>
+<script src="../config.js?v=20261206l"></script>
+<script src="../i18n.js?v=20261206l"></script>
+<script src="../qrencode.js?v=20261206l"></script>
+<script src="../pairshare.js?v=20261206l"></script>
+<script src="../jszip.min.js?v=20261206l"></script>
+<script src="../memo-lite.js?v=20261206l"></script>
+<script src="../medialinks.js?v=20261206l"></script>
+<script src="../export-formats.js?v=20261206l"></script>
+<script src="../playlist.js?v=20261206l"></script>
+<script src="../memo-core.js?v=20261206l"></script>
+<script src="../memo-ed.js?v=20261206l"></script>
+<script src="../memo-x.js?v=20261206l"></script>
+<script src="../memo-ui.js?v=20261206l"></script>
+<script src="../memo-app.js?v=20261206l"></script>
+<script src="../memo-export.js?v=20261206l"></script>
+<script src="page.js?v=20261206l"></script>
+</body>
+</html>
