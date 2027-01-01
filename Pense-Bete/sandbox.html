@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https:; style-src 'unsafe-inline' https:; img-src https: data: blob:; font-src https: data:; media-src https: data: blob:; frame-src https:; connect-src https:; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloc isolé</title>
+<style>html,body{margin:0;background:#fff;color:#111;font:15px/1.5 system-ui,sans-serif}</style>
+</head><body>
+<script>
+/* Page de support des blocs « HTML / JavaScript » de Pense-Bête.
+   Elle est toujours chargée dans un <iframe sandbox="allow-scripts …"> SANS « allow-same-origin » : le code reçu s'exécute dans une origine opaque,
+   sans accès à Pense-Bête (ni au DOM, ni aux clés, ni au stockage, ni à la navigation de la fenêtre principale). */
+(function () {
+  addEventListener('message', function (e) {
+    if (e.source !== parent || !e.data || !e.data.pbx || typeof e.data.html !== 'string') return;
+    var h = e.data.html.slice(0, 200000);
+    document.open(); document.write('<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#fff;color:#111;font:15px/1.5 system-ui,sans-serif}</style>' + h); document.close();
+    var s = document.createElement('script');
+    s.textContent = '(function(){function h(){try{parent.postMessage({pbh:document.documentElement.scrollHeight},"*")}catch(e){}}addEventListener("load",h);try{new ResizeObserver(h).observe(document.documentElement)}catch(e){}setTimeout(h,250);setTimeout(h,1200)})()';
+    (document.body || document.documentElement).appendChild(s);
+  });
+})();
+</script>
+</body></html>
